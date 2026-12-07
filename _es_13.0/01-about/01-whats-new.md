@@ -12,7 +12,7 @@ toc: true
 
 Find out what is new in {{site.data.reuse.es_name}} version 13.0.x.
 
-## Release {{site.data.reuse.es_current_version}}
+## Release 13.0.3
 {: #release-1303}
 
 ### Apicurio Registry version updated to 3.3.3

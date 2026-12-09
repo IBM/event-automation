@@ -374,16 +374,16 @@ Rebuild the Kafka Connect image regularly with a new unique tag and update the `
 
 **Note:** If Kafka Connect fails to connect to Kafka with timeout errors, then ensure that all the connection details are correct. If the problem persists, try duplicating the following connection properties in your `KafkaConnect` custom resource, adding the `producer` prefix for source connectors, the `consumer` prefix for sink connectors, or both if both sink and source connectors are in use.
 
-| Connection property       | Required for TLS | Required for SCRAM | Source Connector property          | Sink Connector Property             |
+| Connection property       | Required for TLS | Required for SCRAM | Source connector property          | Sink connector property             |
 | ------------------------- | ---------------- | ------------------ | ---------------------------------- | ----------------------------------- |
-| `bootstrap.servers`       | Yes              | Yes                | `producer.bootstrap.servers`       | `consumer.bootstrap.server`         |
-| `ssl.protocol`            | Yes              | No                 | `producer.ssl.protocol`            | `consumer.ssl.protocol`             |
-| `ssl.truststore.location` | Yes              | No                 | `producer.ssl.truststore.location` | `consumer.ssl.truststore.location`  |
-| `ssl.truststore.password` | Yes              | No                 | `producer.ssl.truststore.password` | `consumer.ssl.truststore.password`  |
-| `ssl.truststore.type`     | Yes              | No                 | `producer.ssl.truststore.type`     | `consumer.ssl.truststore.type`      |
-| `security.protocol`       | No               | Yes                | `producer.security.protocol`       | `consumer.security.protocol`        |
-| `sasl.mechanism`          | No               | Yes                | `producer.sasl.mechanism`          | `consumer.sasl.mechanism`           |
-| `sasl.jaas.config`        | No               | Yes                | `producer.sasl.jaas.config`        | `consumer.sasl.jaas.config`         |
+| bootstrap.servers         | Yes              | Yes                | producer.bootstrap.servers         | consumer.bootstrap.servers          |
+| ssl.protocol              | Yes              | No                 | producer.ssl.protocol              | consumer.ssl.protocol               |
+| ssl.truststore.location   | Yes              | No                 | producer.ssl.truststore.location   | consumer.ssl.truststore.location    |
+| ssl.truststore.password   | Yes              | No                 | producer.ssl.truststore.password   | consumer.ssl.truststore.password    |
+| ssl.truststore.type       | Yes              | No                 | producer.ssl.truststore.type       | consumer.ssl.truststore.type        |
+| security.protocol         | No               | Yes                | producer.security.protocol         | consumer.security.protocol          |
+| sasl.mechanism            | No               | Yes                | producer.sasl.mechanism            | consumer.sasl.mechanism             |
+| sasl.jaas.config          | No               | Yes                | producer.sasl.jaas.config          | consumer.sasl.jaas.config           |
 
 These values can also be set on a per connector level using the `producer.override` and `consumer.override` prefixes.
 

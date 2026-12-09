@@ -69,6 +69,16 @@ In {{site.data.reuse.es_name}} release 12.2.0 and later, you can collect produce
 
 The Kafka Proxy is deprecated in {{site.data.reuse.es_name}} 12.2.0 and later. Existing connections use Kafka Proxy routes to ensure your applications can continue to access Kafka. For more information, see the [post-upgrade tasks](../../installing/upgrading#remove-kafka-proxy).
 
+### Message browser requires authentication
+{: #message-browser-requires-authentication}
+
+In {{site.data.reuse.es_name}} 12.2.0 and later, UI authentication must be enabled to access the message browser, Producers dashboard, Monitoring dashboard, and certain {{site.data.reuse.cp4i}} features. This requirement also applies to deployments upgraded from earlier releases.
+
+To use these features:
+
+1. Enable authentication on at least one Kafka listener in `spec.strimziOverrides.kafka.listeners` of your `EventStreams` custom resource. For more information, see [Kafka access](../../installing/configuring#kafka-access).
+2. Configure authentication for the UI and CLI, which requires Kafka authentication. For more information, see [configuring UI and CLI security](../../installing/configuring#configuring-ui-and-cli-security).
+
 ### Support for {{site.data.reuse.openshift}} 4.20
 {: #support-for-openshift-420}
 

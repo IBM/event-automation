@@ -480,7 +480,7 @@ Set the authentication type for the UI and CLI by configuring the `EventStreams`
   
 - The login requirement for the UI is disabled when all Kafka authentication and authorization is disabled. This is demonstrated by the proof-of-concept [**lightweight without security**](../planning/#example-deployment-lightweight-without-security) sample.
   
-  **Important:** When security is not configured, the **[Producers](../../administering/topic-health/)** and the **[Monitoring](../../administering/cluster-health/#viewing-the-preconfigured-dashboard)** dashboards are not available in the UI.
+  **Important:** When Kafka authentication is not configured, UI and CLI authentication cannot be enabled. In this case, the message browser, the **[Producers](../../administering/topic-health/)** dashboard, and the **[Monitoring](../../administering/cluster-health/#viewing-the-preconfigured-dashboard)** dashboard are not available in the UI. To use them, [enable authentication on a Kafka listener](#kafka-access) and then configure UI and CLI authentication as described earlier in this section.
 
 
 **Note:** The {{site.data.reuse.es_name}} UI and CLI only support the use of one authentication type for a single {{site.data.reuse.es_name}} instance. This means that you can only set one authentication type at the same time. The operator will issue an error message if more than one type is provided.

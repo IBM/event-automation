@@ -392,6 +392,15 @@ To verify that the {{site.data.reuse.es_name}} upgrade migrated the Apicurio Reg
 
 After upgrading, you can update your client applications that use the Apicurio Registry to use the version 3 API.
 
+**Important:** The version 3.x `serdes` libraries write a 4-byte `contentId` by default. The version 2.x libraries write an 8-byte `globalId`. If you update only some applications, the topic ends up with mixed schema IDs that a single deserializer cannot read, and that make migration to another schema registry, such as Confluent Schema Registry, more difficult. To avoid this, either do not update the `serdes` libraries, or set the following properties in every producer and consumer of the topic to keep the version 2.x behavior:
+
+```properties
+apicurio.registry.id-handler=io.apicurio.registry.serde.Legacy8ByteIdHandler
+apicurio.registry.use-id=globalId
+```
+
+For more information, see the [Apicurio documentation](https://www.apicur.io/registry/docs/apicurio-registry/3.1.x/getting-started/assembly-migrating-registry-v2-v3.html#_serdes_id_encoding_has_changed){:target="_blank"}.
+
 Update your applications as follows:
 
 1. If your application uses the Kafka `serdes` libraries, update the Maven dependencies in your applications `pom.xml` file to use the renamed Kafka `serdes` artifacts introduced in version 3.x. For example:

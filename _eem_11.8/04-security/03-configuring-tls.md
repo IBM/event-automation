@@ -164,11 +164,11 @@ To configure {{site.data.reuse.eem_manager}} to use your custom CA certificate, 
    kubectl -n <namespace> delete <manager pod name>
    ```
 
-   c. If your {{site.data.reuse.eem_manager}} instance has any registered {{site.data.reuse.egw}}s, then update the {{site.data.reuse.egw}} with the new {{site.data.reuse.eem_manager}} CA certificate. The {{site.data.reuse.eem_manager}} CA certificate is stored in the gateway's `BACKEND_CA_CERTIFICATES` environment variable. Where `BACKEND_CA_CERTIFICATES` is set depends on your gateway deployment type:
+   c. If your {{site.data.reuse.eem_manager}} instance has any registered {{site.data.reuse.egw}}s, then update the {{site.data.reuse.egw}} with the new {{site.data.reuse.eem_manager}} CA certificate. The {{site.data.reuse.eem_manager}} CA certificate is stored in the gateway's `MANAGER_CLIENT_TRUST_PEM` environment variable. Where `MANAGER_CLIENT_TRUST_PEM` is set depends on your gateway deployment type:
    
-   - Operator-managed gateway: `spec.template.pod.spec.containers.env[BACKEND_CA_CERTIFICATES]`.
-   - Kubernetes Deployment gateway: `spec.template.spec.containers.env[BACKEND_CA_CERTIFICATES]`.
-   - Docker gateway: `-e BACKEND_CA_CERTIFICATES`.
+   - Operator-managed gateway: `spec.template.pod.spec.containers.env[MANAGER_CLIENT_TRUST_PEM]`.
+   - Kubernetes Deployment gateway: `spec.template.spec.containers.env[MANAGER_CLIENT_TRUST_PEM]`.
+   - Docker gateway: `-e MANAGER_CLIENT_TRUST_PEM`.
 
 
 ## Custom server certificates for {{site.data.reuse.eem_manager}}
@@ -244,11 +244,11 @@ To configure a custom {{site.data.reuse.eem_manager}} server certificate, follow
 
 3. Edit your {{site.data.reuse.eem_manager}} custom resource and set `spec.manager.tls.secretName` to `custom-cert-secret`. If you are updating an existing deployment, then the {{site.data.reuse.eem_manager}} pod restarts. 
 
-4. If your {{site.data.reuse.eem_manager}} instance has any registered {{site.data.reuse.egw}}s, then update the {{site.data.reuse.egw}} with the new {{site.data.reuse.eem_manager}} CA certificate. The {{site.data.reuse.eem_manager}} CA certificate is stored in the gateway's `BACKEND_CA_CERTIFICATES` environment variable. Where `BACKEND_CA_CERTIFICATES` is set depends on your gateway deployment type:
+4. If your {{site.data.reuse.eem_manager}} instance has any registered {{site.data.reuse.egw}}s, then update the {{site.data.reuse.egw}} with the new {{site.data.reuse.eem_manager}} CA certificate. The {{site.data.reuse.eem_manager}} CA certificate is stored in the gateway's `MANAGER_CLIENT_TRUST_PEM` environment variable. Where `MANAGER_CLIENT_TRUST_PEM` is set depends on your gateway deployment type:
    
-   - Operator-managed gateway: `spec.template.pod.spec.containers.env[BACKEND_CA_CERTIFICATES]`.
-   - Kubernetes Deployment gateway: `spec.template.spec.containers.env[BACKEND_CA_CERTIFICATES]`.
-   - Docker gateway: `-e BACKEND_CA_CERTIFICATES`. 
+   - Operator-managed gateway: `spec.template.pod.spec.containers.env[MANAGER_CLIENT_TRUST_PEM]`.
+   - Kubernetes Deployment gateway: `spec.template.spec.containers.env[MANAGER_CLIENT_TRUST_PEM]`.
+   - Docker gateway: `-e MANAGER_CLIENT_TRUST_PEM`.
 
 
 ## Renewing certificates
@@ -268,7 +268,7 @@ You can create a CA certificate and key with the following OpenSSL commands:
 
 ```
 openssl genrsa -out tls.key 2048
-openssl req -new -x509 -key tls.key -days 730 -out ca.crt
+openssl req -new -x509 -key tls.key -days 200 -out ca.crt
 ```
 
 ### Creating a server certificate
@@ -313,6 +313,8 @@ The following example uses OpenSSL and [gettext](https://www.gnu.org/software/ge
    basicConstraints=CA:TRUE
    subjectKeyIdentifier=hash
    authorityKeyIdentifier=keyid,issuer
+   keyUsage = critical, digitalSignature, keyCertSign, cRLSign
+   extendedKeyUsage=serverAuth
    ```
 
 3. Create a file that is called `my-eem-manager_answer.txt` and paste in the following contents:
@@ -337,6 +339,8 @@ The following example uses OpenSSL and [gettext](https://www.gnu.org/software/ge
 
    [req_ext]
    subjectAltName = @alt_names
+   keyUsage = critical, digitalSignature, keyEncipherment
+   extendedKeyUsage = serverAuth
 
    [alt_names]
    DNS.4 = ${MANAGER_NAME}-ibm-eem-manager.${NAMESPACE}.svc.cluster.local
@@ -358,7 +362,7 @@ The following example uses OpenSSL and [gettext](https://www.gnu.org/software/ge
    b. Generate `ca.crt`:
 
    ```shell
-   openssl req -new -x509 -key ca.key -days 730 -out ca.crt -config <( envsubst < csr_ca.txt )
+   openssl req -new -x509 -key ca.key -days 200 -out ca.crt -config <( envsubst < csr_ca.txt )
    ```
 
    **Note:** The `envsubst` utility is available on Linux and can be installed by default as part of the `gettext` package.
@@ -378,7 +382,7 @@ The following example uses OpenSSL and [gettext](https://www.gnu.org/software/ge
 6. Sign the `csr` to create the manager certificate:
 
    ```shell
-   openssl x509 -req -in ${MANAGER_NAME}.csr -CA ca.crt -CAkey ca.key -CAcreateserial -out ${MANAGER_NAME}.crt -days 730 -extensions 'req_ext' -extfile <(envsubst < my-eem-manager_answer.txt)
+   openssl x509 -req -in ${MANAGER_NAME}.csr -CA ca.crt -CAkey ca.key -CAcreateserial -out ${MANAGER_NAME}.crt -days 200 -extensions 'req_ext' -extfile <(envsubst < my-eem-manager_answer.txt)
    ```
 
 7. Verify the manager certificate:

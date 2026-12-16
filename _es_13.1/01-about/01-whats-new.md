@@ -8,7 +8,7 @@ toc: true
 
 Find out what is new in {{site.data.reuse.es_name}} version 13.1.x.
 
-## Release {{site.data.reuse.es_current_version}}
+## Release 13.1.0
 
 ### Removal of support for earlier OpenShift and other Kubernetes versions
 

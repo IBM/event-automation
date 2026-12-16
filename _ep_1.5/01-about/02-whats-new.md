@@ -21,6 +21,15 @@ IBM's conditions of support for Apache Flink in {{site.data.reuse.ea_long}} has 
 Find out what is new in {{site.data.reuse.ep_name}} version 1.5.x.
 
 ## Release {{site.data.reuse.ep_current_version}}
+{: #release-156}
+
+### Security and bug fixes
+{: #security-and-bug-fixes-156}
+
+{{site.data.reuse.ep_name}} release 1.5.6 contains security and bug fixes.
+
+
+## Release 1.5.5
 {: #release-155}
 
 

@@ -3,7 +3,7 @@
 ;(function () {
   'use strict';
 
-  var htmlPattern = /[<>]/g;
+  var htmlPattern = /<[^>]*>/g;
   var loaded = false;
 
   var debounce = function(func, waitTime) {

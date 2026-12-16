@@ -27,19 +27,19 @@ wm_portal_short: "Developer Portal"
 # EGW standalone docs refer to the version/tag of EEM - have a variable where any 'current' version is referenced from
 
 # {{site.data.reuse.es_current_version}} 
-es_current_version: "13.1.0"
+es_current_version: "13.2.0"
 
 # {{site.data.reuse.es_current_case_version}} 
-es_current_case_version: "13.1.0"
+es_current_case_version: "13.2.0"
 
 # {{site.data.reuse.eem_current_version}} 
 eem_current_version: "11.9.0"
 
 # {{site.data.reuse.ep_current_version}}
-ep_current_version: "1.5.5"
+ep_current_version: "1.5.6"
 
 # {{site.data.reuse.flink_operator_current_version}}
-flink_operator_current_version: "1.5.5"
+flink_operator_current_version: "1.5.6"
 
 # {{site.data.reuse.egw}}
 egw: "Event Gateway"

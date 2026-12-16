@@ -78,7 +78,12 @@
         searchResults.empty();
         $.each(results, function (index, result) {
           var elem = document.getElementById(result.ref);
-          searchResults.append("<li><a href='#" + result.ref + "'>" + $(elem).text() + "</a></li>");
+          var item = $('<li></li>');
+          var link = $('<a></a>');
+          link.attr('href', '#' + result.ref);
+          link.text($(elem).text());
+          item.append(link);
+          searchResults.append(item);
         });
         highlight.call(searchInput);
       } else {

@@ -59,9 +59,7 @@ Customers using multiple capabilities may therefore move toward an architecture 
 
 ### Establish the target environment
 
-IBM intends to provide entitlement flexibility to help existing customers through the transition.
-
-Existing {{site.data.reuse.es_name}} and {{site.data.reuse.ep_name}} entitlements continue to support existing environments for the remainder of the applicable purchased subscription or ELA term. IBM also intends to support eligible customers in providing early access to equivalent Confluent Platform environments to facilitate parallel migrations.
+Existing {{site.data.reuse.es_name}} and {{site.data.reuse.ep_name}} entitlements continue to support existing environments for the remainder of the applicable purchased subscription or ELA term. Contact your IBM Sales representative or IBM Business Partner to plan your transition or for further help.
 
 This provides an opportunity to prepare and validate the target environment while existing workloads continue to operate.
 
@@ -124,9 +122,7 @@ For existing {{site.data.reuse.eem_name}} users within {{site.data.reuse.ipaas-n
 
 Existing {{site.data.reuse.es_name}} and {{site.data.reuse.ep_name}} customers continue to use their current entitlements for the remainder of the applicable purchased subscription or ELA term.
 
-IBM intends to provide entitlement flexibility to support the transition, including appropriately sized Confluent Platform entitlements for eligible customers to establish a parallel environment for migration.
-
-Specific entitlement and commercial arrangements will depend on the customer's contractual agreement, deployed capabilities, and future requirements. Customers should work with their IBM representative or IBM Business Partner to determine the appropriate approach.
+IBM intends to provide entitlement flexibility to support the transition. Specific entitlement and commercial arrangements will depend on the customer's contractual agreement, deployed capabilities, and future requirements. Customers should reach out to their IBM Sales representative or IBM Business Partner to plan their transition or for further help.
 
 ## What should I do now?
 
@@ -137,7 +133,7 @@ You do not need to migrate everything today, but now is the time to start planni
 - If you use **{{site.data.reuse.eem_name}}**, it will continue to provide discovery and governance for events within your future Kafka environment.
 - If you use **several {{site.data.reuse.ea_short}} capabilities**, assess them together and define a future architecture combining the IBM Confluent Platform with {{site.data.reuse.ipaas-new}} or {{site.data.reuse.cp4i-new}} as appropriate.
 
-Contact your IBM representative or IBM Business Partner to review your current environment and determine a transition approach that fits your architecture, contractual timeline, and business requirements.
+Contact your IBM Sales representative or IBM Business Partner to review your current environment and determine a transition approach that fits your architecture, contractual timeline, and business requirements.
 
 ## Learn more
 
